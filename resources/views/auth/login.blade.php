@@ -5,10 +5,10 @@
         <p class="text-xs font-black uppercase tracking-[0.2em] text-[#b22e3b]">
             GUMI COFFEE CLUB
         </p>
-        <h1 class="mt-1 text-3xl font-black uppercase tracking-tight text-[#020202]">
+        <h1 class="mt-1 text-3xl font-black uppercase tracking-tight text-[#202729]">
             Masuk Akun
         </h1>
-        <p class="mt-1 text-sm text-[#020202]/80">
+        <p class="mt-1 text-sm text-[#202729]/80">
             Masuk untuk melanjutkan pemesanan takeaway kopi favorit Anda.
         </p>
     </div>
@@ -19,7 +19,7 @@
         @csrf
 
         <div>
-            <label for="email" class="block text-xs font-black uppercase tracking-wider text-[#020202] mb-1.5">
+            <label for="email" class="block text-xs font-black uppercase tracking-wider text-[#202729] mb-1.5">
                 Alamat Email
             </label>
             <input id="email"
@@ -34,7 +34,7 @@
         </div>
 
         <div>
-            <label for="password" class="block text-xs font-black uppercase tracking-wider text-[#020202] mb-1.5">
+            <label for="password" class="block text-xs font-black uppercase tracking-wider text-[#202729] mb-1.5">
                 Kata Sandi
             </label>
             <input id="password"
@@ -50,13 +50,13 @@
             <label for="remember_me" class="min-h-[44px] inline-flex items-center gap-2">
                 <input id="remember_me"
                        type="checkbox"
-                       class="w-4 h-4 border-2 border-[#020202] text-[#b22e3b] focus:ring-[#b22e3b]"
+                       class="w-4 h-4 border-2 border-[#202729] text-[#b22e3b] focus:ring-[#b22e3b]"
                        name="remember">
-                <span class="text-xs font-bold text-[#020202]">Ingat saya</span>
+                <span class="text-xs font-bold text-[#202729]">Ingat saya</span>
             </label>
 
             @if (Route::has('password.request'))
-                <a class="min-h-[44px] inline-flex items-center text-xs font-bold underline text-[#b22e3b] hover:text-[#020202]" href="{{ route('password.request') }}">
+                <a class="min-h-[44px] inline-flex items-center text-xs font-bold underline text-[#b22e3b] hover:text-[#202729]" href="{{ route('password.request') }}">
                     Lupa kata sandi?
                 </a>
             @endif
@@ -68,9 +68,9 @@
             </button>
         </div>
 
-        <p class="text-center text-xs font-bold text-[#020202] pt-2">
+        <p class="text-center text-xs font-bold text-[#202729] pt-2">
             Belum punya akun?
-            <a href="{{ route('register') }}" class="min-h-[44px] inline-flex items-center text-[#b22e3b] underline hover:text-[#020202]">Daftar sebagai pelanggan</a>
+            <a href="{{ route('register') }}" class="min-h-[44px] inline-flex items-center text-[#b22e3b] underline hover:text-[#202729]">Daftar sebagai pelanggan</a>
         </p>
     </form>
 </x-guest-layout>

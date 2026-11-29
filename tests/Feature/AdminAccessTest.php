@@ -37,6 +37,31 @@ class AdminAccessTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.orders.index'))
             ->assertOk()
-            ->assertSeeText('MANAJEMEN');
+            ->assertSeeText('MANAJEMEN')
+            ->assertSeeText('BACKOFFICE POS')
+            ->assertSeeText('Antrean Pesanan')
+            ->assertDontSeeText('Keranjang')
+            ->assertDontSeeText('Cerita Kami');
+    }
+
+    public function test_admin_login_redirects_to_admin_orders_backoffice_and_profile_uses_admin_layout(): void
+    {
+        $admin = User::factory()->create([
+            'role' => 'admin',
+        ]);
+
+        $loginResponse = $this->post('/login', [
+            'email' => $admin->email,
+            'password' => 'password',
+        ]);
+
+        $this->assertAuthenticatedAs($admin);
+        $loginResponse->assertRedirect(route('admin.orders.index', absolute: false));
+
+        $profileResponse = $this->actingAs($admin)->get(route('profile.edit'));
+        $profileResponse->assertOk();
+        $profileResponse->assertSeeText('BACKOFFICE POS');
+        $profileResponse->assertSeeText('Profil');
+        $profileResponse->assertDontSeeText('Keranjang');
     }
 }

@@ -5,10 +5,10 @@
         <p class="text-xs font-black uppercase tracking-[0.2em] text-[#b22e3b]">
             GUMI COFFEE CLUB
         </p>
-        <h1 class="mt-1 text-3xl font-black uppercase tracking-tight text-[#020202]">
+        <h1 class="mt-1 text-3xl font-black uppercase tracking-tight text-[#202729]">
             Kata Sandi Baru
         </h1>
-        <p class="mt-1 text-sm text-[#020202]/80">
+        <p class="mt-1 text-sm text-[#202729]/80">
             Masukkan kata sandi baru untuk akun pelanggan Anda.
         </p>
     </div>
@@ -19,7 +19,7 @@
         <input type="hidden" name="token" value="{{ $request->route('token') }}">
 
         <div>
-            <label for="email" class="block text-xs font-black uppercase tracking-wider text-[#020202] mb-1.5">
+            <label for="email" class="block text-xs font-black uppercase tracking-wider text-[#202729] mb-1.5">
                 Alamat Email
             </label>
             <input id="email" class="pop-input" type="email" name="email" value="{{ old('email', $request->email) }}" required autofocus autocomplete="username" />
@@ -27,7 +27,7 @@
         </div>
 
         <div>
-            <label for="password" class="block text-xs font-black uppercase tracking-wider text-[#020202] mb-1.5">
+            <label for="password" class="block text-xs font-black uppercase tracking-wider text-[#202729] mb-1.5">
                 Kata Sandi Baru
             </label>
             <input id="password" class="pop-input" type="password" name="password" required autocomplete="new-password" />
@@ -35,7 +35,7 @@
         </div>
 
         <div>
-            <label for="password_confirmation" class="block text-xs font-black uppercase tracking-wider text-[#020202] mb-1.5">
+            <label for="password_confirmation" class="block text-xs font-black uppercase tracking-wider text-[#202729] mb-1.5">
                 Konfirmasi Kata Sandi
             </label>
             <input id="password_confirmation" class="pop-input" type="password" name="password_confirmation" required autocomplete="new-password" />

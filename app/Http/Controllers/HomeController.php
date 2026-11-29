@@ -15,9 +15,15 @@ class HomeController extends Controller
             ->limit(3)
             ->get();
 
+        $nowTime = now('Asia/Jakarta')->format('H:i');
+        $openTime = (string) config('gumi.operating_hours.open', '08:00');
+        $closeTime = (string) config('gumi.operating_hours.close', '22:00');
+        $isClosed = $nowTime < $openTime || $nowTime > $closeTime;
+
         return view('home', [
-            'operatingHours' => config('gumi.operating_hours'),
-            'location' => config('gumi.location'),
+            'tagline' => config('gumi.tagline', 'FRESHLY BREWED TAKEAWAY • GOOD COFFEE. ZERO SNOOZE.'),
+            'isClosed' => $isClosed,
+            'closedMessage' => config('gumi.closed_message', 'Mohon maaf, kedai sedang tutup saat ini. Pemesanan takeaway belum dapat diproses.'),
             'estimatedPickupText' => config('gumi.estimated_pickup_text'),
             'categories' => config('gumi.categories', ['Coffee', 'Non-Coffee', 'Pastry']),
             'featuredMenus' => $featuredMenus,

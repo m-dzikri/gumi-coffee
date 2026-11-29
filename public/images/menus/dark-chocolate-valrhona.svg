@@ -2,8 +2,8 @@
   <rect width="400" height="320" fill="#fffaee"/>
   <circle cx="200" cy="165" r="115" fill="#e9bfd2"/>
   <path d="M138 78 L262 78 L248 258 L152 258 Z" fill="#b22e3b"/>
-  <rect x="142" y="132" width="116" height="72" fill="#020202"/>
+  <rect x="142" y="132" width="116" height="72" fill="#202729"/>
   <path d="M170 174 A30 30 0 0 1 230 174 Z" fill="#fffaee"/>
-  <rect x="130" y="64" width="140" height="16" fill="#020202"/>
-  <text x="200" y="193" font-family="sans-serif" font-weight="900" font-size="12" text-anchor="middle" fill="#e9bfd2" letter-spacing="2">VALRHONA 70%</text>
+  <rect x="130" y="64" width="140" height="16" fill="#202729"/>
+  <text x="200" y="193" font-family="sans-serif" font-weight="900" font-size="12" text-anchor="middle" fill="#e9bfd2" letter-spacing="2">DARK CHOCO</text>
 </svg>

@@ -5,10 +5,10 @@
         <p class="text-xs font-black uppercase tracking-[0.2em] text-[#b22e3b]">
             GUMI COFFEE CLUB
         </p>
-        <h1 class="mt-1 text-3xl font-black uppercase tracking-tight text-[#020202]">
+        <h1 class="mt-1 text-3xl font-black uppercase tracking-tight text-[#202729]">
             Daftar Akun
         </h1>
-        <p class="mt-1 text-sm text-[#020202]/80">
+        <p class="mt-1 text-sm text-[#202729]/80">
             Buat akun pelanggan Gumi Coffee untuk memesan takeaway lebih cepat.
         </p>
     </div>
@@ -17,7 +17,7 @@
         @csrf
 
         <div>
-            <label for="name" class="block text-xs font-black uppercase tracking-wider text-[#020202] mb-1.5">
+            <label for="name" class="block text-xs font-black uppercase tracking-wider text-[#202729] mb-1.5">
                 Nama Lengkap
             </label>
             <input id="name"
@@ -32,7 +32,7 @@
         </div>
 
         <div>
-            <label for="email" class="block text-xs font-black uppercase tracking-wider text-[#020202] mb-1.5">
+            <label for="email" class="block text-xs font-black uppercase tracking-wider text-[#202729] mb-1.5">
                 Alamat Email
             </label>
             <input id="email"
@@ -46,7 +46,7 @@
         </div>
 
         <div>
-            <label for="password" class="block text-xs font-black uppercase tracking-wider text-[#020202] mb-1.5">
+            <label for="password" class="block text-xs font-black uppercase tracking-wider text-[#202729] mb-1.5">
                 Kata Sandi
             </label>
             <input id="password"
@@ -59,7 +59,7 @@
         </div>
 
         <div>
-            <label for="password_confirmation" class="block text-xs font-black uppercase tracking-wider text-[#020202] mb-1.5">
+            <label for="password_confirmation" class="block text-xs font-black uppercase tracking-wider text-[#202729] mb-1.5">
                 Konfirmasi Kata Sandi
             </label>
             <input id="password_confirmation"
@@ -77,9 +77,9 @@
             </button>
         </div>
 
-        <p class="text-center text-xs font-bold text-[#020202] pt-2">
+        <p class="text-center text-xs font-bold text-[#202729] pt-2">
             Sudah terdaftar?
-            <a href="{{ route('login') }}" class="min-h-[44px] inline-flex items-center text-[#b22e3b] underline hover:text-[#020202]">Masuk di sini</a>
+            <a href="{{ route('login') }}" class="min-h-[44px] inline-flex items-center text-[#b22e3b] underline hover:text-[#202729]">Masuk di sini</a>
         </p>
     </form>
 </x-guest-layout>

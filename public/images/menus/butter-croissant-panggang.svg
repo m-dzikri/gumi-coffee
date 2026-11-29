@@ -3,6 +3,6 @@
   <circle cx="200" cy="165" r="115" fill="#e9bfd2"/>
   <path d="M108 190 C128 112 272 112 292 190 C264 214 238 176 200 176 C162 176 136 214 108 190 Z" fill="#b22e3b"/>
   <path d="M142 174 C162 132 238 132 258 174" fill="none" stroke="#fffaee" stroke-width="6"/>
-  <rect x="130" y="218" width="140" height="28" fill="#020202"/>
+  <rect x="130" y="218" width="140" height="28" fill="#202729"/>
   <text x="200" y="237" font-family="sans-serif" font-weight="900" font-size="11" text-anchor="middle" fill="#fffaee" letter-spacing="2">CROISSANT</text>
 </svg>

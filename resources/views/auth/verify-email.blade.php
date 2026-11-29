@@ -5,16 +5,16 @@
         <p class="text-xs font-black uppercase tracking-[0.2em] text-[#b22e3b]">
             GUMI COFFEE CLUB
         </p>
-        <h1 class="mt-1 text-3xl font-black uppercase tracking-tight text-[#020202]">
+        <h1 class="mt-1 text-3xl font-black uppercase tracking-tight text-[#202729]">
             Verifikasi Email
         </h1>
-        <p class="mt-2 text-sm text-[#020202]/80">
+        <p class="mt-2 text-sm text-[#202729]/80">
             Terima kasih telah mendaftar. Silakan verifikasi alamat email Anda melalui tautan yang baru saja kami kirimkan.
         </p>
     </div>
 
     @if (session('status') == 'verification-link-sent')
-        <div class="mb-4 p-3 bg-[#e9bfd2] border-2 border-[#020202] font-bold text-xs text-[#020202]">
+        <div class="mb-4 p-3 bg-[#e9bfd2] border-2 border-[#202729] font-bold text-xs text-[#202729]">
             Tautan verifikasi baru telah dikirim ke alamat email yang Anda daftarkan.
         </div>
     @endif

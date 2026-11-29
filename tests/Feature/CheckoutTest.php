@@ -103,6 +103,15 @@ class CheckoutTest extends TestCase
             'notes' => 'Pesanan malam',
         ])->assertSessionHasErrors('checkout');
 
+        $this->assertStringContainsString(
+            'sedang tutup',
+            strtolower((string) session('errors')->first('checkout'))
+        );
+        $this->assertStringNotContainsString(
+            '08:00',
+            (string) session('errors')->first('checkout')
+        );
+
         $this->assertSame(0, Order::query()->count());
 
         // Before opening time (07:59 WIB)
@@ -191,10 +200,16 @@ class CheckoutTest extends TestCase
         $this->actingAs($customer)->post('/cart/items', [
             'menu_id' => $menu1->id,
             'quantity' => 2,
+            'temperature' => 'Iced',
+            'sugar_level' => 'Less Sugar',
+            'ice_level' => 'Less Ice',
+            'item_notes' => 'Gula aren dikurangi',
         ]);
         $this->actingAs($customer)->post('/cart/items', [
             'menu_id' => $menu2->id,
             'quantity' => 1,
+            'temperature' => 'Warm',
+            'item_notes' => 'Potong dua',
         ]);
 
         // Send POST /checkout with tampered client prices and status fields
@@ -231,6 +246,7 @@ class CheckoutTest extends TestCase
         $item1 = $order->items->firstWhere('menu_id', $menu1->id);
         $this->assertNotNull($item1);
         $this->assertSame('Kopi Susu Gumi', $item1->menu_name);
+        $this->assertSame('Iced • Less Sugar • Less Ice • Catatan: Gula aren dikurangi', $item1->customization);
         $this->assertSame(2, $item1->quantity);
         $this->assertSame(20000, $item1->unit_price);
         $this->assertSame(40000, $item1->subtotal);
@@ -238,6 +254,7 @@ class CheckoutTest extends TestCase
         $item2 = $order->items->firstWhere('menu_id', $menu2->id);
         $this->assertNotNull($item2);
         $this->assertSame('Butter Croissant', $item2->menu_name);
+        $this->assertSame('Warm • Catatan: Potong dua', $item2->customization);
         $this->assertSame(1, $item2->quantity);
         $this->assertSame(15000, $item2->unit_price);
         $this->assertSame(15000, $item2->subtotal);

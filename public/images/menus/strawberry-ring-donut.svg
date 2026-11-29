@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" fill="#fffaee"/>
+  <circle cx="200" cy="155" r="115" fill="#e9bfd2"/>
+  <circle cx="200" cy="148" r="72" fill="#202729"/>
+  <circle cx="200" cy="148" r="58" fill="#b22e3b"/>
+  <circle cx="200" cy="148" r="24" fill="#fffaee" stroke="#202729" stroke-width="4"/>
+  <rect x="174" y="106" width="10" height="4" fill="#fffaee"/>
+  <rect x="216" y="114" width="10" height="4" fill="#fffaee"/>
+  <rect x="164" y="164" width="10" height="4" fill="#fffaee"/>
+  <rect x="218" y="170" width="10" height="4" fill="#fffaee"/>
+  <rect x="116" y="232" width="168" height="28" fill="#202729"/>
+  <text x="200" y="251" font-family="sans-serif" font-weight="900" font-size="11" text-anchor="middle" fill="#fffaee" letter-spacing="2">STRAWBERRY DONUT</text>
+</svg>

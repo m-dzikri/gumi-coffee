@@ -1,87 +1,112 @@
-<x-app-layout>
-    <x-slot name="title">Manajemen Katalog Menu Admin - Gumi Coffee Club</x-slot>
+@php
+    $totalMenus = $menus->count();
+    $availableMenus = $menus->where('is_available', true)->count();
+    $unavailableMenus = $totalMenus - $availableMenus;
+@endphp
+<x-admin-layout>
+    <x-slot name="title">Manajemen Katalog Menu Admin - Gumi Coffee</x-slot>
 
-    <section class="w-full bg-[#e9bfd2] text-[#020202] py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-b-2 border-[#020202]/15">
-        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+    <div class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-                <p class="text-xs font-black uppercase tracking-[0.22em] text-[#020202]">
-                    GUMI COFFEE CLUB • ADMIN CATALOG MANAGEMENT
+                <p class="text-xs font-semibold uppercase tracking-wider text-zinc-600">
+                    MANAJEMEN KATALOG &amp; INVENTARIS
                 </p>
-                <h1 class="mt-2 text-4xl sm:text-5xl font-black uppercase tracking-tight leading-[0.95] text-[#b22e3b]">
-                    KELOLA <span class="italic text-[#020202]">MENU.</span>
+                <h1 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900">
+                    Katalog &amp; Ketersediaan Menu
                 </h1>
-                <p class="mt-3 text-sm sm:text-base font-medium text-[#020202] max-w-2xl">
-                    Tambah menu baru, sesuaikan harga dan deskripsi, atau ubah status ketersediaan menu secara instan melalui tombol quick-toggle.
+                <p class="mt-1 text-sm text-zinc-600">
+                    Kelola daftar menu, harga satuan, dan ubah status ketersediaan menu secara instan.
                 </p>
             </div>
 
-            <div class="flex flex-wrap gap-3">
-                <a href="{{ route('admin.orders.index') }}" class="pop-btn-outline-dark bg-[#fffaee] px-5 py-2.5 text-xs">
-                    Pesanan Masuk
-                </a>
-                <a href="{{ route('admin.menus.create') }}" class="pop-btn-crimson px-5 py-2.5 text-xs">
+            <div class="flex flex-wrap items-center gap-2.5">
+                <a href="{{ route('admin.menus.create') }}" class="admin-btn-primary text-xs">
                     + Tambah Menu Baru
                 </a>
             </div>
         </div>
-    </section>
 
-    <section class="w-full bg-[#fffaee] text-[#020202] py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-7xl mx-auto space-y-6">
-            @if(session('status'))
-                <div role="status" class="p-4 bg-[#e9bfd2] border-2 border-[#020202] text-sm font-black uppercase tracking-wider text-[#020202]">
-                    {{ session('status') }}
-                </div>
-            @endif
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white border border-zinc-200 rounded-xl p-4 shadow-sm">
+                <span class="block text-xs font-medium text-zinc-600">Total Item Katalog</span>
+                <span class="mt-1 block text-2xl font-bold text-zinc-900">{{ $totalMenus }}</span>
+            </div>
+            <div class="bg-white border border-zinc-200 rounded-xl p-4 shadow-sm">
+                <span class="block text-xs font-medium text-zinc-600">Menu Tersedia (Aktif)</span>
+                <span class="mt-1 block text-2xl font-bold text-emerald-800">{{ $availableMenus }}</span>
+            </div>
+            <div class="bg-white border border-zinc-200 rounded-xl p-4 shadow-sm">
+                <span class="block text-xs font-medium text-zinc-600">Menu Habis (Nonaktif)</span>
+                <span class="mt-1 block text-2xl font-bold text-rose-800">{{ $unavailableMenus }}</span>
+            </div>
+        </div>
 
-            @if($errors->any())
-                <div role="alert" class="p-4 bg-[#b22e3b] text-[#fffaee] border-2 border-[#020202] space-y-1">
-                    @foreach($errors->all() as $error)
-                        <p class="text-sm font-bold">{{ $error }}</p>
-                    @endforeach
-                </div>
-            @endif
+        @if(session('status'))
+            <div role="status" class="p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-sm font-semibold text-emerald-900">
+                {{ session('status') }}
+            </div>
+        @endif
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        @if($errors->any())
+            <div role="alert" class="p-4 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 space-y-1">
+                @foreach($errors->all() as $error)
+                    <p class="text-sm font-semibold">{{ $error }}</p>
+                @endforeach
+            </div>
+        @endif
+
+        <div class="bg-white border border-zinc-200 rounded-xl shadow-sm overflow-hidden">
+            <div class="hidden md:grid md:grid-cols-12 gap-4 px-5 py-3 bg-zinc-50 border-b border-zinc-200 text-xs font-semibold uppercase tracking-wider text-zinc-600">
+                <div class="col-span-4">Nama Menu &amp; Slug</div>
+                <div class="col-span-2">Kategori</div>
+                <div class="col-span-2">Harga Satuan</div>
+                <div class="col-span-2">Status Stok</div>
+                <div class="col-span-2 text-right">Aksi</div>
+            </div>
+
+            <div class="divide-y divide-zinc-200">
                 @forelse($menus as $menu)
-                    <article class="flex flex-col justify-between bg-[#fffaee] border-2 border-[#020202] p-5 space-y-4">
-                        <div class="space-y-4">
-                            <div class="flex items-start justify-between gap-3">
-                                <div>
-                                    <span class="text-[11px] font-black uppercase tracking-[0.18em] text-[#b22e3b]">
-                                        {{ $menu->category }}
-                                    </span>
-                                    <h2 class="mt-0.5 text-xl font-black uppercase tracking-tight text-[#020202]">
-                                        {{ $menu->name }}
-                                    </h2>
-                                    <p class="text-xs font-bold text-[#020202]/70">
-                                        Slug: {{ $menu->slug }}
-                                    </p>
-                                </div>
-
-                                @if($menu->is_available)
-                                    <span class="px-2.5 py-1 bg-[#b22e3b] text-[#fffaee] text-[11px] font-black uppercase tracking-wider shrink-0">
-                                        Tersedia
-                                    </span>
-                                @else
-                                    <span class="px-2.5 py-1 bg-[#020202] text-[#fffaee] text-[11px] font-black uppercase tracking-wider shrink-0">
-                                        Tidak Tersedia
-                                    </span>
-                                @endif
-                            </div>
-
+                    <article class="p-4 sm:px-5 sm:py-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-start md:items-center hover:bg-zinc-50/70 transition-colors">
+                        <div class="md:col-span-4 space-y-1 min-w-0">
+                            <h2 class="text-sm font-bold text-zinc-900">
+                                {{ $menu->name }}
+                            </h2>
+                            <p class="text-xs text-zinc-600 font-mono">
+                                {{ $menu->slug }}
+                            </p>
                             @if($menu->description)
-                                <p class="text-sm text-[#020202]/85 leading-relaxed">
+                                <p class="text-xs text-zinc-600 line-clamp-2">
                                     {{ $menu->description }}
                                 </p>
                             @endif
-
-                            <p class="text-lg font-black text-[#b22e3b]">
-                                Rp {{ number_format($menu->price, 0, ',', '.') }}
-                            </p>
                         </div>
 
-                        <div class="pt-4 border-t-2 border-[#020202]/15 space-y-2.5">
+                        <div class="md:col-span-2">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-zinc-100 text-zinc-800 border border-zinc-300">
+                                {{ $menu->category }}
+                            </span>
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <span class="text-sm font-bold text-zinc-900">
+                                Rp {{ number_format($menu->price, 0, ',', '.') }}
+                            </span>
+                        </div>
+
+                        <div class="md:col-span-2 flex items-center gap-2">
+                            @if($menu->is_available)
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300">
+                                    Tersedia
+                                </span>
+                            @else
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-900 border border-rose-300">
+                                    Tidak Tersedia
+                                </span>
+                            @endif
+                        </div>
+
+                        <div class="md:col-span-2 flex flex-wrap md:justify-end items-center gap-1.5">
                             <form x-data="{ submitting: false }"
                                   @submit="submitting = true"
                                   method="POST"
@@ -91,49 +116,49 @@
                                 <button type="submit"
                                         :disabled="submitting"
                                         :aria-busy="submitting.toString()"
-                                        class="w-full min-h-[44px] px-4 py-2 text-xs font-black uppercase tracking-wider border-2 border-[#020202] transition-colors {{ $menu->is_available ? 'bg-[#e9bfd2] text-[#020202] hover:bg-[#020202] hover:text-[#fffaee]' : 'bg-[#b22e3b] text-[#fffaee] hover:bg-[#020202]' }}">
-                                    <span x-show="!submitting">{{ $menu->is_available ? 'Matikan Ketersediaan (Set Habis)' : 'Aktifkan Ketersediaan (Set Tersedia)' }}</span>
-                                    <span x-show="submitting" x-cloak>Memperbarui...</span>
+                                        class="min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors {{ $menu->is_available ? 'bg-white text-zinc-800 border-zinc-300 hover:bg-zinc-100' : 'bg-emerald-700 text-white border-emerald-700 hover:bg-emerald-800' }}">
+                                    <span x-show="!submitting">{{ $menu->is_available ? 'Set Habis' : 'Set Tersedia' }}</span>
+                                    <span x-show="submitting" x-cloak>...</span>
                                 </button>
                             </form>
 
-                            <div class="grid grid-cols-2 gap-2.5">
-                                <a href="{{ route('admin.menus.edit', $menu) }}"
-                                   class="pop-btn-outline-dark px-3 py-2 text-xs text-center">
-                                    Ubah Menu
-                                </a>
+                            <a href="{{ route('admin.menus.edit', $menu) }}"
+                               class="min-h-[38px] inline-flex items-center px-3 py-1.5 rounded-lg bg-white text-zinc-700 border border-zinc-300 text-xs font-semibold hover:bg-zinc-50 transition-colors">
+                                Ubah
+                            </a>
 
-                                <form x-data="{ submitting: false }"
-                                      @submit="submitting = true"
-                                      method="POST"
-                                      action="{{ route('admin.menus.destroy', $menu) }}">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit"
-                                            :disabled="submitting"
-                                            :aria-busy="submitting.toString()"
-                                            class="w-full min-h-[44px] px-3 py-2 bg-[#020202] text-[#fffaee] border-2 border-[#020202] text-xs font-black uppercase tracking-wider hover:bg-[#b22e3b] hover:border-[#b22e3b] transition-colors">
-                                        <span x-show="!submitting">Hapus Menu</span>
-                                        <span x-show="submitting" x-cloak>Menghapus...</span>
-                                    </button>
-                                </form>
-                            </div>
+                            <form x-data="{ submitting: false }"
+                                  @submit="submitting = true"
+                                  method="POST"
+                                  action="{{ route('admin.menus.destroy', $menu) }}">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit"
+                                        :disabled="submitting"
+                                        :aria-busy="submitting.toString()"
+                                        class="min-h-[38px] px-3 py-1.5 rounded-lg bg-white text-rose-800 border border-rose-300 text-xs font-semibold hover:bg-rose-50 transition-colors">
+                                    <span x-show="!submitting">Hapus</span>
+                                    <span x-show="submitting" x-cloak>...</span>
+                                </button>
+                            </form>
                         </div>
                     </article>
                 @empty
-                    <div class="col-span-full p-8 bg-[#e9bfd2] border-2 border-[#020202] text-center space-y-3">
-                        <h2 class="text-xl font-black uppercase text-[#020202]">
+                    <div class="p-10 text-center space-y-3">
+                        <h2 class="text-base font-bold text-zinc-900">
                             Belum Ada Data Menu
                         </h2>
-                        <p class="text-sm font-medium text-[#020202]">
-                            Tambahkan menu pertama Gumi Coffee melalui tombol di bawah ini.
+                        <p class="text-sm text-zinc-600">
+                            Tambahkan item menu pertama ke katalog Gumi Coffee.
                         </p>
-                        <a href="{{ route('admin.menus.create') }}" class="pop-btn-crimson">
-                            + Tambah Menu Baru
-                        </a>
+                        <div>
+                            <a href="{{ route('admin.menus.create') }}" class="admin-btn-primary text-xs">
+                                + Tambah Menu Baru
+                            </a>
+                        </div>
                     </div>
                 @endforelse
             </div>
         </div>
-    </section>
-</x-app-layout>
+    </div>
+</x-admin-layout>

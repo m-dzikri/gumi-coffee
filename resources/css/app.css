@@ -6,13 +6,13 @@
     html {
         scroll-behavior: smooth;
         background-color: #fffaee;
-        color: #020202;
+        color: #202729;
     }
 
     body {
         background-color: #fffaee;
-        color: #020202;
-        overflow-x: hidden;
+        color: #202729;
+        overflow-x: clip;
         font-feature-settings: "kern" 1;
     }
 
@@ -37,23 +37,66 @@
         outline: 3px solid #b22e3b;
         outline-offset: 2px;
     }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    input[type="number"] {
+        -moz-appearance: textfield;
+        appearance: textfield;
+    }
 }
 
 @layer components {
     .pop-btn-crimson {
-        @apply inline-flex items-center justify-center min-h-[44px] px-7 py-3 bg-[#b22e3b] text-[#fffaee] font-black uppercase tracking-wider text-sm border-2 border-[#b22e3b] transition-colors duration-150 hover:bg-[#020202] hover:border-[#020202] hover:text-[#fffaee] active:translate-y-0.5;
+        @apply inline-flex items-center justify-center min-h-[44px] px-7 py-3 bg-[#b22e3b] text-[#fffaee] font-black uppercase tracking-wider text-sm border-2 border-[#b22e3b] transition-colors duration-150 hover:bg-[#202729] hover:border-[#202729] hover:text-[#fffaee] active:translate-y-0.5;
     }
 
     .pop-btn-outline-light {
-        @apply inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 bg-transparent text-[#fffaee] font-black uppercase tracking-wider text-xs sm:text-sm border-2 border-[#fffaee] transition-colors duration-150 hover:bg-[#fffaee] hover:text-[#020202] active:translate-y-0.5;
+        @apply inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 bg-transparent text-[#fffaee] font-black uppercase tracking-wider text-xs sm:text-sm border-2 border-[#fffaee] transition-colors duration-150 hover:bg-[#fffaee] hover:text-[#202729] active:translate-y-0.5;
     }
 
     .pop-btn-outline-dark {
-        @apply inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 bg-transparent text-[#020202] font-black uppercase tracking-wider text-xs sm:text-sm border-2 border-[#020202] transition-colors duration-150 hover:bg-[#020202] hover:text-[#fffaee] active:translate-y-0.5;
+        @apply inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 bg-transparent text-[#202729] font-black uppercase tracking-wider text-xs sm:text-sm border-2 border-[#202729] transition-colors duration-150 hover:bg-[#202729] hover:text-[#fffaee] active:translate-y-0.5;
     }
 
     .pop-input {
-        @apply w-full min-h-[44px] px-4 py-2.5 bg-[#fffaee] text-[#020202] border-2 border-[#020202] rounded-none font-medium placeholder:text-[#020202]/60 focus:outline-none focus:ring-2 focus:ring-[#b22e3b] focus:border-[#b22e3b];
+        @apply w-full min-h-[44px] px-4 py-2.5 bg-[#fffaee] text-[#202729] border-2 border-[#202729] rounded-none font-medium placeholder:text-[#202729]/70 focus:outline-none focus:ring-2 focus:ring-[#b22e3b] focus:border-[#b22e3b];
+    }
+
+    .pop-stepper-btn {
+        @apply min-h-[44px] min-w-[44px] inline-flex items-center justify-center bg-[#fffaee] text-[#202729] border-2 border-[#202729] font-black text-lg leading-none select-none transition-colors duration-150 hover:bg-[#202729] hover:text-[#fffaee] disabled:opacity-40 disabled:hover:bg-[#fffaee] disabled:hover:text-[#202729];
+    }
+
+    .admin-input {
+        @apply w-full min-h-[44px] px-3.5 py-2 bg-white text-zinc-900 text-sm border border-zinc-300 rounded-lg shadow-sm font-normal placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#b22e3b]/25 focus:border-[#b22e3b] transition-colors;
+    }
+
+    .admin-btn-primary {
+        @apply inline-flex items-center justify-center min-h-[44px] px-4 py-2 bg-[#b22e3b] text-white text-sm font-semibold rounded-lg shadow-sm border border-[#b22e3b] transition-colors duration-150 hover:bg-[#962430] hover:border-[#962430] active:translate-y-px disabled:opacity-50;
+    }
+
+    .admin-btn-secondary {
+        @apply inline-flex items-center justify-center min-h-[44px] px-4 py-2 bg-white text-zinc-800 text-sm font-semibold rounded-lg shadow-sm border border-zinc-300 transition-colors duration-150 hover:bg-zinc-50 hover:border-zinc-400 active:translate-y-px disabled:opacity-50;
+    }
+
+    .admin-btn-danger {
+        @apply inline-flex items-center justify-center min-h-[44px] px-4 py-2 bg-white text-rose-800 text-sm font-semibold rounded-lg shadow-sm border border-rose-300 transition-colors duration-150 hover:bg-rose-50 hover:border-rose-400 active:translate-y-px disabled:opacity-50;
+    }
+
+    .admin-shell .pop-input {
+        @apply w-full min-h-[44px] px-3.5 py-2 bg-white text-zinc-900 text-sm border border-zinc-300 rounded-lg shadow-sm font-normal placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#b22e3b]/25 focus:border-[#b22e3b];
+    }
+
+    .admin-shell .pop-btn-crimson {
+        @apply inline-flex items-center justify-center min-h-[44px] px-4 py-2 bg-[#b22e3b] text-white text-sm font-semibold normal-case tracking-normal rounded-lg shadow-sm border border-[#b22e3b] transition-colors duration-150 hover:bg-[#962430] hover:border-[#962430] active:translate-y-px;
     }
 }
 

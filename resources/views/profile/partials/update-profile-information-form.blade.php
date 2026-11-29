@@ -1,13 +1,13 @@
 <section>
-    <header class="pb-4 border-b-2 border-[#020202]/15">
+    <header class="pb-4 border-b-2 border-[#202729]/15">
         <p class="text-[11px] font-black uppercase tracking-[0.18em] text-[#b22e3b]">
             IDENTITAS AKUN
         </p>
-        <h2 class="mt-1 text-xl sm:text-2xl font-black uppercase tracking-tight text-[#020202]">
+        <h2 class="mt-1 text-xl sm:text-2xl font-black uppercase tracking-tight text-[#202729]">
             Informasi Profil
         </h2>
 
-        <p class="mt-1 text-sm font-medium text-[#020202]/80">
+        <p class="mt-1 text-sm font-medium text-[#202729]/80">
             Perbarui nama lengkap dan alamat email akun pelanggan Gumi Coffee Anda.
         </p>
     </header>
@@ -21,7 +21,7 @@
         @method('patch')
 
         <div>
-            <label for="name" class="block text-xs font-black uppercase tracking-wider text-[#020202] mb-1.5">
+            <label for="name" class="block text-xs font-black uppercase tracking-wider text-[#202729] mb-1.5">
                 Nama Lengkap
             </label>
             <input id="name"
@@ -36,7 +36,7 @@
         </div>
 
         <div>
-            <label for="email" class="block text-xs font-black uppercase tracking-wider text-[#020202] mb-1.5">
+            <label for="email" class="block text-xs font-black uppercase tracking-wider text-[#202729] mb-1.5">
                 Alamat Email
             </label>
             <input id="email"
@@ -49,17 +49,17 @@
             <x-input-error class="mt-2" :messages="$errors->get('email')" />
 
             @if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! $user->hasVerifiedEmail())
-                <div class="mt-3 p-3 bg-[#e9bfd2] border-2 border-[#020202]">
-                    <p class="text-xs font-bold text-[#020202]">
+                <div class="mt-3 p-3 bg-[#e9bfd2] border-2 border-[#202729]">
+                    <p class="text-xs font-bold text-[#202729]">
                         Alamat email Anda belum diverifikasi.
 
-                        <button form="send-verification" class="min-h-[44px] inline-flex items-center underline font-black text-[#020202] hover:bg-[#020202] hover:text-[#fffaee] px-2">
+                        <button form="send-verification" class="min-h-[44px] inline-flex items-center underline font-black text-[#202729] hover:bg-[#202729] hover:text-[#fffaee] px-2">
                             Klik di sini untuk mengirim ulang tautan verifikasi.
                         </button>
                     </p>
 
                     @if (session('status') === 'verification-link-sent')
-                        <p class="mt-2 font-black text-xs text-[#020202]">
+                        <p class="mt-2 font-black text-xs text-[#202729]">
                             Tautan verifikasi baru telah dikirim ke alamat email Anda.
                         </p>
                     @endif

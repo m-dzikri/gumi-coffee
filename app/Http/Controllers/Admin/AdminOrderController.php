@@ -42,11 +42,21 @@ class AdminOrderController extends Controller
 
         $orders = $query->get();
 
+        $statusCounts = Order::query()
+            ->selectRaw('status, COUNT(*) as aggregate')
+            ->groupBy('status')
+            ->pluck('aggregate', 'status')
+            ->all();
+
+        $totalOrdersCount = array_sum($statusCounts);
+
         return view('admin.orders.index', [
             'orders' => $orders,
             'validStatuses' => $validStatuses,
             'activeStatus' => $activeStatus,
             'search' => $search,
+            'statusCounts' => $statusCounts,
+            'totalOrdersCount' => $totalOrdersCount,
         ]);
     }
 

@@ -5,10 +5,10 @@
         <p class="text-xs font-black uppercase tracking-[0.2em] text-[#b22e3b]">
             GUMI COFFEE CLUB
         </p>
-        <h1 class="mt-1 text-3xl font-black uppercase tracking-tight text-[#020202]">
+        <h1 class="mt-1 text-3xl font-black uppercase tracking-tight text-[#202729]">
             Konfirmasi Sandi
         </h1>
-        <p class="mt-2 text-sm text-[#020202]/80">
+        <p class="mt-2 text-sm text-[#202729]/80">
             Area ini memerlukan verifikasi keamanan. Masukkan kata sandi Anda sebelum melanjutkan.
         </p>
     </div>
@@ -17,7 +17,7 @@
         @csrf
 
         <div>
-            <label for="password" class="block text-xs font-black uppercase tracking-wider text-[#020202] mb-1.5">
+            <label for="password" class="block text-xs font-black uppercase tracking-wider text-[#202729] mb-1.5">
                 Kata Sandi
             </label>
             <input id="password"

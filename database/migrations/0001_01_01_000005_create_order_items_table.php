@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignId('order_id')->constrained('orders')->cascadeOnDelete();
             $table->foreignId('menu_id')->nullable()->constrained('menus')->nullOnDelete();
             $table->string('menu_name');
+            $table->string('customization', 500)->nullable();
             $table->unsignedInteger('quantity');
             $table->unsignedInteger('unit_price');
             $table->unsignedInteger('subtotal');

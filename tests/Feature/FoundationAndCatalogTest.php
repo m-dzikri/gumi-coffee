@@ -4,47 +4,65 @@ namespace Tests\Feature;
 
 use App\Models\Menu;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 use Tests\TestCase;
 
 class FoundationAndCatalogTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_ac1_timezone_is_asia_jakarta_and_homepage_reads_central_operating_hours_config(): void
+    protected function tearDown(): void
+    {
+        Carbon::setTestNow();
+        parent::tearDown();
+    }
+
+    public function test_ac1_timezone_is_asia_jakarta_and_homepage_shows_tagline_without_hours_and_shows_closed_notice_outside_operating_hours(): void
     {
         $this->assertSame('Asia/Jakarta', config('app.timezone'));
 
         config([
-            'gumi.operating_hours.open' => '09:00',
-            'gumi.operating_hours.close' => '21:30',
+            'gumi.operating_hours.open' => '08:00',
+            'gumi.operating_hours.close' => '22:00',
         ]);
 
-        $response = $this->get('/');
+        // Inside operating hours (10:00 WIB)
+        Carbon::setTestNow(Carbon::createFromTimeString('10:00:00', 'Asia/Jakarta'));
 
-        $response->assertOk();
-        $response->assertSeeText('09:00');
-        $response->assertSeeText('21:30');
+        $openResponse = $this->get('/');
+        $openResponse->assertOk();
+        $openResponse->assertSeeText('FRESHLY BREWED TAKEAWAY • GOOD COFFEE. ZERO SNOOZE.');
+        $openResponse->assertDontSeeText('08:00');
+        $openResponse->assertDontSeeText('22:00');
+        $openResponse->assertDontSeeText('JAM OPERASIONAL');
+        $openResponse->assertDontSeeText('KEDAI SEDANG TUTUP');
 
-        $html = (string) $response->getContent();
-        $this->assertMatchesRegularExpression('/<main\b[^>]*>(.*?)<\/main>/s', $html);
-        preg_match('/<main\b[^>]*>(.*?)<\/main>/s', $html, $matches);
-        $mainContent = $matches[1] ?? '';
+        // Outside operating hours (22:30 WIB)
+        Carbon::setTestNow(Carbon::createFromTimeString('22:30:00', 'Asia/Jakarta'));
 
-        $this->assertStringContainsString('JAM OPERASIONAL HARIAN', $mainContent);
-        $this->assertStringContainsString('09:00 - 21:30 WIB', $mainContent);
+        $closedResponse = $this->get('/');
+        $closedResponse->assertOk();
+        $closedResponse->assertSeeText('FRESHLY BREWED TAKEAWAY • GOOD COFFEE. ZERO SNOOZE.');
+        $closedResponse->assertSeeText('SEDANG TUTUP');
+        $closedResponse->assertSeeText('Mohon maaf, kedai sedang tutup saat ini.');
+        $closedResponse->assertDontSeeText('08:00');
+        $closedResponse->assertDontSeeText('22:00');
     }
 
-    public function test_ac2_homepage_displays_brand_story_location_and_lihat_menu_cta_to_menus(): void
+    public function test_ac2_homepage_displays_brand_story_tagline_and_lihat_menu_cta_without_location_identity(): void
     {
-        config(['gumi.location' => 'Jl. Braga No. 99, Bandung']);
+        Carbon::setTestNow(Carbon::createFromTimeString('10:00:00', 'Asia/Jakarta'));
 
         $response = $this->get('/');
 
         $response->assertOk();
+        $response->assertSeeText('FRESHLY BREWED TAKEAWAY • GOOD COFFEE. ZERO SNOOZE.');
         $response->assertSeeText('Cerita singkat Gumi Coffee');
-        $response->assertSeeText('Jl. Braga No. 99, Bandung');
         $response->assertSeeText('Lihat Menu');
         $response->assertSee('href="'.route('menus.index').'"', false);
+        $response->assertDontSeeText('Braga');
+        $response->assertDontSeeText('Bandung');
+        $response->assertDontSeeText('Jawa Barat');
 
         $html = (string) $response->getContent();
         $this->assertMatchesRegularExpression('/<main\b[^>]*>(.*?)<\/main>/s', $html);
@@ -52,7 +70,11 @@ class FoundationAndCatalogTest extends TestCase
         $mainContent = $matches[1] ?? '';
 
         $this->assertStringContainsString('Cerita singkat Gumi Coffee', $mainContent);
-        $this->assertStringContainsString('Jl. Braga No. 99, Bandung', $mainContent);
+        $this->assertStringContainsString('YOUR', $mainContent);
+        $this->assertStringContainsString('DAILY', $mainContent);
+        $this->assertStringContainsString('DOSE OF', $mainContent);
+        $this->assertStringContainsString('GOOD.', $mainContent);
+        $this->assertStringContainsString('images/hero-coffee-bag.png', $mainContent);
         $this->assertStringContainsString('Lihat Menu', $mainContent);
         $this->assertStringContainsString('href="'.route('menus.index').'"', $mainContent);
     }
@@ -154,7 +176,7 @@ class FoundationAndCatalogTest extends TestCase
             $this->assertStringContainsString('#b22e3b', $html);
             $this->assertStringContainsString('#fffaee', $html);
             $this->assertStringContainsString('#e9bfd2', $html);
-            $this->assertStringContainsString('#020202', $html);
+            $this->assertStringContainsString('#202729', $html);
         }
     }
 }

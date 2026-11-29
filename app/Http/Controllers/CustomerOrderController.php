@@ -20,7 +20,6 @@ class CustomerOrderController extends Controller
         return view('orders.index', [
             'orders' => $orders,
             'estimatedPickupText' => config('gumi.estimated_pickup_text', 'Estimasi siap 10-15 menit'),
-            'location' => config('gumi.location', 'Jl. Braga No. 42, Bandung'),
         ]);
     }
 
@@ -31,8 +30,6 @@ class CustomerOrderController extends Controller
         return view('orders.show', [
             'order' => $order,
             'estimatedPickupText' => config('gumi.estimated_pickup_text', 'Estimasi siap 10-15 menit'),
-            'location' => config('gumi.location', 'Jl. Braga No. 42, Bandung'),
-            'operatingHours' => config('gumi.operating_hours', ['open' => '08:00', 'close' => '22:00']),
         ]);
     }
 

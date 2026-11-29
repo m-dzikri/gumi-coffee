@@ -27,7 +27,7 @@ class DatabaseSeederTest extends TestCase
         $this->assertFalse($customer->isAdmin());
 
         $menus = Menu::all();
-        $this->assertGreaterThanOrEqual(6, $menus->count());
+        $this->assertGreaterThanOrEqual(20, $menus->count());
 
         $categories = $menus->pluck('category')->unique()->all();
         $this->assertContains('Coffee', $categories);
@@ -37,9 +37,23 @@ class DatabaseSeederTest extends TestCase
         $this->assertGreaterThanOrEqual(5, $menus->where('is_available', true)->count());
         $this->assertGreaterThanOrEqual(1, $menus->where('is_available', false)->count());
 
+        $menuNames = $menus->pluck('name')->all();
+        $this->assertContains('Es Kopi Susu Gula Aren', $menuNames);
+        $this->assertContains('Classic Americano', $menuNames);
+        $this->assertContains('Matcha Oat Latte', $menuNames);
+        $this->assertContains('Classic Glazed Donut', $menuNames);
+        $this->assertContains('Chocolate Bomboloni Donut', $menuNames);
+        $this->assertContains('Butter Croissant', $menuNames);
+        $this->assertContains('Garlic Cheese Bread', $menuNames);
+
         foreach ($menus as $menu) {
             $this->assertNotNull($menu->image_path);
             $this->assertFileExists(public_path($menu->image_path));
+            $this->assertStringNotContainsStringIgnoringCase('Braga', $menu->name.' '.$menu->description);
+            $this->assertStringNotContainsStringIgnoringCase('Bandung', $menu->name.' '.$menu->description);
+            $this->assertStringNotContainsStringIgnoringCase('Jawa Barat', $menu->name.' '.$menu->description);
+            $this->assertStringNotContainsStringIgnoringCase('Pangalengan', $menu->name.' '.$menu->description);
+            $this->assertStringNotContainsStringIgnoringCase('Kyoto', $menu->name.' '.$menu->description);
         }
     }
 }

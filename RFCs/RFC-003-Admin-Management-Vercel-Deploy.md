@@ -122,7 +122,7 @@ Untuk menjalankan aplikasi di lingkungan *read-only filesystem* Vercel:
 - **Rencana Implementasi**: Disetujui secara eksplisit oleh pengguna pada Phase 1 sebelum penulisan kode dimulai.
 - **Penyimpangan (Deviations)**: Tidak ada penyimpangan dari spesifikasi `RFC-003`.
 - **Keputusan Implementasi (Sesuai Section 4 Implementer's Choices)**:
-  - **Navigasi & Tata Letak Panel Admin**: Navbar utama (`resources/views/layouts/navigation.blade.php`) dan header halaman Admin menyediakan tautan langsung antara **Pesanan Masuk** (`/admin/orders`) dan **Kelola Katalog Menu** (`/admin/menus`). Tombol aksi pembayaran tunai (**"Tandai Lunas (Cash)"**) dan transisi status ditempatkan baik di kartu daftar `/admin/orders` maupun di halaman detail `/admin/orders/{order}`, dan hanya dirender untuk transisi yang valid menurut helper `Order::canMarkCashPaidByAdmin()` serta `Order::allowedAdminTargetStatuses()` (`ARCH-1`, `UI-2`).
+  - **Navigasi & Tata Letak Panel Admin**: Halaman operasional Admin (`/admin/orders*`, `/admin/menus*`, serta `/profile` saat diakses oleh akun `admin`) menggunakan komponen layout khusus **`<x-admin-layout>`** (`app/View/Components/AdminLayout.php` & `resources/views/layouts/admin.blade.php`) yang terpisah dari storefront pelanggan. Layout ini menampilkan header operasional **BACKOFFICE POS** dan sidebar navigasi kiri (`#202729`) dengan akses cepat ke **Antrean Pesanan** (`/admin/orders`), **Katalog & Stok Menu** (`/admin/menus`), tombol **+ Tambah Menu Baru**, indikator jam operasional kedai dari `config('gumi.operating_hours')`, serta tautan **Lihat Storefront Publik** (`/`), tanpa elemen belanja pelanggan (*Keranjang*, *Pesanan Saya*, *Cerita Kami*). Di sisi storefront (`resources/views/layouts/navigation.blade.php`), ketika akun `admin` membuka halaman publik, navbar menampilkan tombol khusus **Panel Operasional Admin / Buka Backoffice POS**, dan login akun `admin` langsung diarahkan ke `/admin/orders`. Tombol aksi pembayaran tunai (**"Tandai Lunas (Cash)"**) dan transisi status ditempatkan baik di kartu daftar `/admin/orders` maupun di halaman detail `/admin/orders/{order}`, dan hanya dirender untuk transisi yang valid menurut helper `Order::canMarkCashPaidByAdmin()` serta `Order::allowedAdminTargetStatuses()` (`ARCH-1`, `UI-2`).
   - **Target Redirect Setelah Mutasi Admin**:
     - `POST /admin/orders/{order}/mark-paid` dan `PATCH /admin/orders/{order}/status` menggunakan `redirect()->back(fallback: route('admin.orders.show', $order))` disertai flash `status`.
     - `POST /admin/menus`, `PUT /admin/menus/{menu}`, `PATCH /admin/menus/{menu}/toggle-availability`, dan `DELETE /admin/menus/{menu}` mengarahkan ke `route('admin.menus.index')` disertai flash `status`.
@@ -135,6 +135,8 @@ Untuk menjalankan aplikasi di lingkungan *read-only filesystem* Vercel:
 ### Files Changed (Branch: `feat/rfc-003-admin-management-vercel-deploy`)
 
 #### Created
+- `app/View/Components/AdminLayout.php`
+- `resources/views/layouts/admin.blade.php`
 - `app/Http/Controllers/Admin/AdminOrderController.php`
 - `app/Http/Controllers/Admin/AdminMenuController.php`
 - `resources/views/admin/orders/index.blade.php`

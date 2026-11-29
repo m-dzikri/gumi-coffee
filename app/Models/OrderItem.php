@@ -17,6 +17,7 @@ class OrderItem extends Model
         'order_id',
         'menu_id',
         'menu_name',
+        'customization',
         'quantity',
         'unit_price',
         'subtotal',

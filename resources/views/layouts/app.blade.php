@@ -9,7 +9,7 @@
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="min-h-screen flex flex-col bg-[#fffaee] text-[#020202] antialiased selection:bg-[#b22e3b] selection:text-[#fffaee]">
+    <body class="min-h-screen flex flex-col bg-[#fffaee] text-[#202729] antialiased selection:bg-[#b22e3b] selection:text-[#fffaee]">
         @include('layouts.navigation')
 
         <main class="flex-1 w-full">
@@ -17,7 +17,7 @@
         </main>
 
         <footer class="w-full mt-auto">
-            <div class="w-full bg-[#fffaee] text-[#020202] border-t-2 border-[#020202]/15 py-6 px-4 sm:px-6 lg:px-8">
+            <div class="w-full bg-[#fffaee] text-[#202729] border-t-2 border-[#202729]/15 py-6 px-4 sm:px-6 lg:px-8">
                 <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
                     <div class="flex items-center gap-5">
                         <svg class="w-16 h-10 text-[#b22e3b] shrink-0" viewBox="0 0 80 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -27,14 +27,14 @@
                             <line x1="60" y1="18" x2="68" y2="10" stroke="currentColor" stroke-width="4"/>
                             <line x1="10" y1="34" x2="2" y2="30" stroke="currentColor" stroke-width="4"/>
                             <line x1="70" y1="34" x2="78" y2="30" stroke="currentColor" stroke-width="4"/>
-                            <line x1="4" y1="44" x2="76" y2="44" stroke="#020202" stroke-width="3"/>
+                            <line x1="4" y1="44" x2="76" y2="44" stroke="#202729" stroke-width="3"/>
                         </svg>
-                        <div class="h-8 w-0.5 bg-[#020202]" aria-hidden="true"></div>
+                        <div class="h-8 w-0.5 bg-[#202729]" aria-hidden="true"></div>
                         <p class="text-sm sm:text-base font-black italic uppercase tracking-wider text-[#b22e3b]">
                             SERIOUS ABOUT COFFEE. NOT OURSELVES.
                         </p>
                     </div>
-                    <p class="text-xs font-black uppercase tracking-[0.18em] text-[#020202]">
+                    <p class="text-xs font-black uppercase tracking-[0.18em] text-[#202729]">
                         {{ config('gumi.estimated_pickup_text', 'Estimasi siap 10-15 menit') }}
                     </p>
                 </div>
@@ -48,19 +48,16 @@
                             <span class="text-xs font-black uppercase tracking-[0.22em] text-[#fffaee]">COFFEE CLUB</span>
                         </div>
                         <p class="mt-3 text-sm text-[#fffaee] max-w-sm leading-relaxed">
-                            Kedai kopi takeaway bergaya pop-editorial di jantung Braga. Racikan biji pilihan Jawa Barat, diseduh segar tanpa antre panjang.
+                            Kedai kopi takeaway bergaya pop-editorial. Racikan biji kopi pilihan, minuman non-kopi, serta donat dan roti segar tanpa antre panjang.
                         </p>
                     </div>
 
                     <div>
                         <h2 class="text-xs font-black uppercase tracking-[0.2em] text-[#fffaee]">
-                            LOKASI &amp; JAM BUKA
+                            LAYANAN TAKEAWAY
                         </h2>
                         <p class="mt-3 text-sm font-bold text-[#fffaee]">
-                            {{ config('gumi.location') }}
-                        </p>
-                        <p class="mt-1 text-sm font-bold text-[#fffaee]">
-                            Jam Operasional: {{ config('gumi.operating_hours.open') }} - {{ config('gumi.operating_hours.close') }} WIB
+                            Pesan daring tanpa antre, ambil langsung di bar kasir saat pesanan siap.
                         </p>
                         <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-[#fffaee]">
                             {{ config('gumi.estimated_pickup_text') }}
@@ -72,14 +69,14 @@
                             NAVIGASI CEPAT
                         </h2>
                         <div class="mt-3 flex flex-wrap md:justify-end gap-4">
-                            <a href="{{ route('home') }}" class="min-h-[44px] inline-flex items-center text-xs font-black uppercase tracking-wider text-[#fffaee] hover:bg-[#020202] px-2 underline underline-offset-4">
+                            <a href="{{ route('home') }}" class="min-h-[44px] inline-flex items-center text-xs font-black uppercase tracking-wider text-[#fffaee] hover:bg-[#202729] px-2 underline underline-offset-4">
                                 Beranda
                             </a>
-                            <a href="{{ route('menus.index') }}" class="min-h-[44px] inline-flex items-center text-xs font-black uppercase tracking-wider text-[#fffaee] hover:bg-[#020202] px-2 underline underline-offset-4">
+                            <a href="{{ route('menus.index') }}" class="min-h-[44px] inline-flex items-center text-xs font-black uppercase tracking-wider text-[#fffaee] hover:bg-[#202729] px-2 underline underline-offset-4">
                                 Katalog Menu
                             </a>
                             @guest
-                                <a href="{{ route('login') }}" class="min-h-[44px] inline-flex items-center text-xs font-black uppercase tracking-wider text-[#fffaee] hover:bg-[#020202] px-2 underline underline-offset-4">
+                                <a href="{{ route('login') }}" class="min-h-[44px] inline-flex items-center text-xs font-black uppercase tracking-wider text-[#fffaee] hover:bg-[#202729] px-2 underline underline-offset-4">
                                     Masuk
                                 </a>
                             @endguest

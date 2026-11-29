@@ -1,13 +1,13 @@
 <section>
-    <header class="pb-4 border-b-2 border-[#020202]/15">
+    <header class="pb-4 border-b-2 border-[#202729]/15">
         <p class="text-[11px] font-black uppercase tracking-[0.18em] text-[#b22e3b]">
             KEAMANAN AKUN
         </p>
-        <h2 class="mt-1 text-xl sm:text-2xl font-black uppercase tracking-tight text-[#020202]">
+        <h2 class="mt-1 text-xl sm:text-2xl font-black uppercase tracking-tight text-[#202729]">
             Ubah Kata Sandi
         </h2>
 
-        <p class="mt-1 text-sm font-medium text-[#020202]/80">
+        <p class="mt-1 text-sm font-medium text-[#202729]/80">
             Gunakan kombinasi kata sandi yang kuat untuk menjaga keamanan akun Gumi Coffee Anda.
         </p>
     </header>
@@ -17,7 +17,7 @@
         @method('put')
 
         <div>
-            <label for="update_password_current_password" class="block text-xs font-black uppercase tracking-wider text-[#020202] mb-1.5">
+            <label for="update_password_current_password" class="block text-xs font-black uppercase tracking-wider text-[#202729] mb-1.5">
                 Kata Sandi Saat Ini
             </label>
             <input id="update_password_current_password"
@@ -29,7 +29,7 @@
         </div>
 
         <div>
-            <label for="update_password_password" class="block text-xs font-black uppercase tracking-wider text-[#020202] mb-1.5">
+            <label for="update_password_password" class="block text-xs font-black uppercase tracking-wider text-[#202729] mb-1.5">
                 Kata Sandi Baru
             </label>
             <input id="update_password_password"
@@ -41,7 +41,7 @@
         </div>
 
         <div>
-            <label for="update_password_password_confirmation" class="block text-xs font-black uppercase tracking-wider text-[#020202] mb-1.5">
+            <label for="update_password_password_confirmation" class="block text-xs font-black uppercase tracking-wider text-[#202729] mb-1.5">
                 Konfirmasi Kata Sandi Baru
             </label>
             <input id="update_password_password_confirmation"

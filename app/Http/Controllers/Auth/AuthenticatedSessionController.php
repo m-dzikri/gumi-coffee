@@ -22,7 +22,11 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('menus.index', absolute: false));
+        $defaultRoute = $request->user()?->isAdmin()
+            ? route('admin.orders.index', absolute: false)
+            : route('menus.index', absolute: false);
+
+        return redirect()->intended($defaultRoute);
     }
 
     public function destroy(Request $request): RedirectResponse

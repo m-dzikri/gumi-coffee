@@ -46,6 +46,7 @@ class CheckoutController extends Controller
                 'menu_id' => $menuId,
                 'menu_name' => $menu ? $menu->name : ($item['menu_name'] ?? "Menu #{$menuId}"),
                 'category' => $menu?->category ?? 'Menu',
+                'customization' => $item['customization'] ?? null,
                 'quantity' => $quantity,
                 'unit_price' => $unitPrice,
                 'subtotal' => $subtotal,
@@ -53,12 +54,17 @@ class CheckoutController extends Controller
             ];
         }
 
+        $nowTime = now('Asia/Jakarta')->format('H:i');
+        $openTime = (string) config('gumi.operating_hours.open', '08:00');
+        $closeTime = (string) config('gumi.operating_hours.close', '22:00');
+        $isClosed = $nowTime < $openTime || $nowTime > $closeTime;
+
         return view('checkout.index', [
             'cartItems' => $cartItems,
             'total' => $total,
-            'operatingHours' => config('gumi.operating_hours', ['open' => '08:00', 'close' => '22:00']),
+            'isClosed' => $isClosed,
+            'closedMessage' => config('gumi.closed_message', 'Mohon maaf, kedai sedang tutup saat ini. Pemesanan takeaway belum dapat diproses.'),
             'estimatedPickupText' => config('gumi.estimated_pickup_text', 'Estimasi siap 10-15 menit'),
-            'location' => config('gumi.location', 'Jl. Braga No. 42, Bandung'),
         ]);
     }
 
@@ -75,7 +81,7 @@ class CheckoutController extends Controller
 
         if ($nowTime < $openTime || $nowTime > $closeTime) {
             throw ValidationException::withMessages([
-                'checkout' => "Pemesanan takeaway hanya dapat dilakukan pada jam operasional kedai ({$openTime} - {$closeTime} WIB).",
+                'checkout' => (string) config('gumi.closed_message', 'Mohon maaf, kedai sedang tutup saat ini. Pemesanan takeaway belum dapat diproses.'),
             ]);
         }
 
@@ -126,6 +132,9 @@ class CheckoutController extends Controller
                 $preparedItems[] = [
                     'menu_id' => $menu->id,
                     'menu_name' => $menu->name,
+                    'customization' => isset($cartItem['customization']) && is_string($cartItem['customization'])
+                        ? substr($cartItem['customization'], 0, 500)
+                        : null,
                     'quantity' => $quantity,
                     'unit_price' => $unitPrice,
                     'subtotal' => $subtotal,

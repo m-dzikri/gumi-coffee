@@ -184,4 +184,54 @@ class CartTest extends TestCase
         $this->assertSame(4, session("cart.{$menu->id}.quantity"));
         $this->assertSame('Matcha Latte', session("cart.{$menu->id}.menu_name"));
     }
+
+    public function test_per_item_drink_customization_and_sticky_cart_bar_on_catalog(): void
+    {
+        $menu = $this->createMenu([
+            'name' => 'Kopi Susu Gumi',
+            'category' => 'Coffee',
+            'price' => 24000,
+            'is_available' => true,
+        ]);
+
+        $this->post('/cart/items', [
+            'menu_id' => $menu->id,
+            'quantity' => 2,
+            'temperature' => 'Iced',
+            'sugar_level' => 'Less Sugar',
+            'ice_level' => 'Normal Ice',
+            'item_notes' => 'Es dipisah',
+        ])->assertSessionHasNoErrors();
+
+        $this->assertSame('Iced', session("cart.{$menu->id}.temperature"));
+        $this->assertSame('Less Sugar', session("cart.{$menu->id}.sugar_level"));
+        $this->assertSame('Normal Ice', session("cart.{$menu->id}.ice_level"));
+        $this->assertSame('Es dipisah', session("cart.{$menu->id}.item_notes"));
+        $this->assertSame(
+            'Iced • Less Sugar • Normal Ice • Catatan: Es dipisah',
+            session("cart.{$menu->id}.customization")
+        );
+
+        // Catalog page shows item count badge and sticky cart summary bar
+        $catalogPage = $this->get('/menus');
+        $catalogPage->assertOk();
+        $catalogPage->assertSeeText('Di Keranjang: 2x');
+        $catalogPage->assertSeeText('2 Item');
+        $catalogPage->assertSeeText('Rp 48.000');
+
+        // Updating customization from cart page clears ice_level when switched to Hot
+        $this->patch("/cart/items/{$menu->id}", [
+            'quantity' => 3,
+            'temperature' => 'Hot',
+            'sugar_level' => 'No Sugar',
+            'ice_level' => 'Less Ice',
+            'item_notes' => 'Ekstra panas',
+        ])->assertRedirect(route('cart.index'));
+
+        $this->assertNull(session("cart.{$menu->id}.ice_level"));
+        $this->assertSame(
+            'Hot • No Sugar • Catatan: Ekstra panas',
+            session("cart.{$menu->id}.customization")
+        );
+    }
 }

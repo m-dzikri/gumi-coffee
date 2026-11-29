@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" fill="#fffaee"/>
+  <circle cx="200" cy="165" r="115" fill="#e9bfd2"/>
+  <path d="M138 88 L262 88 L248 258 L152 258 Z" fill="#b22e3b"/>
+  <path d="M136 88 Q200 54 264 88 Z" fill="#fffaee" stroke="#202729" stroke-width="4"/>
+  <rect x="142" y="136" width="116" height="70" fill="#202729"/>
+  <path d="M170 176 A30 30 0 0 1 230 176 Z" fill="#e9bfd2"/>
+  <text x="200" y="195" font-family="sans-serif" font-weight="900" font-size="12" text-anchor="middle" fill="#fffaee" letter-spacing="2">CAPPUCCINO</text>
+</svg>

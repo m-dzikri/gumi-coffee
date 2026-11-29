@@ -28,12 +28,12 @@ class DatabaseIntegrityTest extends TestCase
         $this->assertTrue($admin->isAdmin());
 
         $menu = Menu::create([
-            'name' => 'Americano Braga',
-            'slug' => 'americano-braga',
+            'name' => 'Classic Americano',
+            'slug' => 'classic-americano',
             'category' => 'Coffee',
             'description' => 'Double shot espresso arabika.',
             'price' => 20000,
-            'image_path' => 'images/menus/americano-braga.svg',
+            'image_path' => 'images/menus/classic-americano.svg',
             'is_available' => true,
         ]);
 
@@ -69,7 +69,7 @@ class DatabaseIntegrityTest extends TestCase
 
         $orderItem->refresh();
         $this->assertNull($orderItem->menu_id);
-        $this->assertSame('Americano Braga', $orderItem->menu_name);
+        $this->assertSame('Classic Americano', $orderItem->menu_name);
         $this->assertSame(2, $orderItem->quantity);
         $this->assertSame(20000, $orderItem->unit_price);
         $this->assertSame(40000, $orderItem->subtotal);
