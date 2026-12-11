@@ -92,7 +92,7 @@
                            type="text"
                            value="{{ old('image_path') }}"
                            maxlength="2048"
-                           placeholder="Contoh: images/menus/es-kopi-susu-gula-aren.svg"
+                           placeholder="Contoh: images/menus/es-kopi-susu-gula-aren.jpg"
                            class="admin-input" />
                 </div>
 

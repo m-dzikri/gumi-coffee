@@ -95,14 +95,14 @@
                                      }"
                                      @keydown.escape.window="openModal = false"
                                      class="scroll-mt-24 flex flex-col bg-[#fffaee] border-2 {{ $inCartQty > 0 ? 'border-[#202729]' : 'border-[#202729]/15' }} p-5 transition-colors hover:border-[#b22e3b]">
-                                <div class="relative w-full aspect-[4/3] bg-[#fffaee] flex items-center justify-center overflow-hidden">
+                                <div class="relative w-full aspect-[4/3] bg-[#fffaee] border border-[#202729]/15 flex items-center justify-center overflow-hidden">
                                     @if($menu->image_path)
                                         <img src="{{ asset($menu->image_path) }}"
                                              alt="{{ $menu->name }}"
-                                             width="400"
-                                             height="320"
+                                             width="800"
+                                             height="600"
                                              loading="lazy"
-                                             class="w-full h-full object-contain {{ $menu->is_available ? '' : 'opacity-60 grayscale' }}" />
+                                             class="w-full h-full object-cover {{ $menu->is_available ? '' : 'opacity-60 grayscale' }}" />
                                     @else
                                         <div data-testid="menu-image-placeholder"
                                              class="w-full h-full bg-[#e9bfd2] flex flex-col items-center justify-center p-6 text-center">

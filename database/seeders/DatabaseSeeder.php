@@ -48,7 +48,7 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Coffee',
                 'description' => 'Perpaduan double shot espresso arabika dengan susu segar dingin dan manis alami gula aren.',
                 'price' => 22000,
-                'image_path' => 'images/menus/es-kopi-susu-gula-aren.svg',
+                'image_path' => 'images/menus/es-kopi-susu-gula-aren.jpg',
                 'is_available' => true,
             ],
             [
@@ -57,7 +57,7 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Coffee',
                 'description' => 'Double shot espresso arabika dengan air mineral murni, menghasilkan karakter rasa tegas dan bersih.',
                 'price' => 18000,
-                'image_path' => 'images/menus/classic-americano.svg',
+                'image_path' => 'images/menus/classic-americano.jpg',
                 'is_available' => true,
             ],
             [
@@ -66,7 +66,7 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Coffee',
                 'description' => 'Satu shot espresso penuh yang dipadukan dengan susu hangat lembut dan lapisan microfoam tipis.',
                 'price' => 24000,
-                'image_path' => 'images/menus/cafe-latte.svg',
+                'image_path' => 'images/menus/cafe-latte.jpg',
                 'is_available' => true,
             ],
             [
@@ -75,7 +75,7 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Coffee',
                 'description' => 'Keseimbangan klasik antara espresso, susu hangat, dan busa susu tebal dengan taburan bubuk kakao.',
                 'price' => 24000,
-                'image_path' => 'images/menus/cappuccino.svg',
+                'image_path' => 'images/menus/cappuccino.jpg',
                 'is_available' => true,
             ],
             [
@@ -84,7 +84,7 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Coffee',
                 'description' => 'Perpaduan espresso, susu bertekstur lembut, dan saus karamel gurih dengan sentuhan garam laut.',
                 'price' => 27000,
-                'image_path' => 'images/menus/salted-caramel-latte.svg',
+                'image_path' => 'images/menus/salted-caramel-latte.jpg',
                 'is_available' => true,
             ],
             [
@@ -93,7 +93,7 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Coffee',
                 'description' => 'Kombinasi espresso arabika, saus cokelat pekat, dan susu segar untuk rasa kopi-cokelat yang kaya.',
                 'price' => 27000,
-                'image_path' => 'images/menus/caffe-mocha.svg',
+                'image_path' => 'images/menus/caffe-mocha.jpg',
                 'is_available' => true,
             ],
             [
@@ -102,7 +102,7 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Coffee',
                 'description' => 'Kopi seduh dingin selama 16 jam dengan aroma vanila lembut dan akhir rasa yang menyegarkan.',
                 'price' => 25000,
-                'image_path' => 'images/menus/vanilla-cold-brew.svg',
+                'image_path' => 'images/menus/vanilla-cold-brew.jpg',
                 'is_available' => false,
             ],
 
@@ -113,7 +113,7 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Non-Coffee',
                 'description' => 'Bubuk teh hijau matcha pilihan yang dikocok halus lalu disajikan bersama susu gandum lembut.',
                 'price' => 28000,
-                'image_path' => 'images/menus/matcha-oat-latte.svg',
+                'image_path' => 'images/menus/matcha-oat-latte.jpg',
                 'is_available' => true,
             ],
             [
@@ -122,7 +122,7 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Non-Coffee',
                 'description' => 'Minuman cokelat hitam pekat 70 persen kakao dengan tekstur kental dan rasa pahit-manis seimbang.',
                 'price' => 26000,
-                'image_path' => 'images/menus/signature-dark-chocolate.svg',
+                'image_path' => 'images/menus/signature-dark-chocolate.jpg',
                 'is_available' => true,
             ],
             [
@@ -131,7 +131,7 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Non-Coffee',
                 'description' => 'Minuman non-kopi beraroma cocoa red velvet lembut yang berpadu dengan susu segar pilihan.',
                 'price' => 25000,
-                'image_path' => 'images/menus/red-velvet-latte.svg',
+                'image_path' => 'images/menus/red-velvet-latte.jpg',
                 'is_available' => true,
             ],
             [
@@ -140,7 +140,7 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Non-Coffee',
                 'description' => 'Campuran susu dingin, krim vanila, dan remahan biskuit cokelat renyah yang diblender lembut.',
                 'price' => 28000,
-                'image_path' => 'images/menus/cookies-and-cream-frappe.svg',
+                'image_path' => 'images/menus/cookies-and-cream-frappe.jpg',
                 'is_available' => true,
             ],
             [
@@ -149,7 +149,7 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Non-Coffee',
                 'description' => 'Racikan taro lembut dengan susu segar yang memberikan rasa manis gurih dan tekstur creamy.',
                 'price' => 25000,
-                'image_path' => 'images/menus/taro-milk-latte.svg',
+                'image_path' => 'images/menus/taro-milk-latte.jpg',
                 'is_available' => true,
             ],
             [
@@ -158,7 +158,7 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Non-Coffee',
                 'description' => 'Seduhan teh hitam segar dengan perasan lemon asli dan madu murni yang menyegarkan.',
                 'price' => 20000,
-                'image_path' => 'images/menus/lemon-tea-honey.svg',
+                'image_path' => 'images/menus/lemon-tea-honey.jpg',
                 'is_available' => true,
             ],
 
@@ -169,7 +169,7 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Pastry',
                 'description' => 'Donat ragi klasik bertekstur empuk dengan lapisan glasir gula vanila tipis yang manis lembut.',
                 'price' => 15000,
-                'image_path' => 'images/menus/classic-glazed-donut.svg',
+                'image_path' => 'images/menus/classic-glazed-donut.jpg',
                 'is_available' => true,
             ],
             [
@@ -178,7 +178,7 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Pastry',
                 'description' => 'Donat empuk bertabur gula halus dengan isian krim ganache cokelat pekat yang melimpah.',
                 'price' => 18000,
-                'image_path' => 'images/menus/chocolate-bomboloni-donut.svg',
+                'image_path' => 'images/menus/chocolate-bomboloni-donut.jpg',
                 'is_available' => true,
             ],
             [
@@ -187,7 +187,7 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Pastry',
                 'description' => 'Donat lembut dengan lapisan glasir teh hijau dan isian custard krim matcha yang harum.',
                 'price' => 18000,
-                'image_path' => 'images/menus/matcha-cream-donut.svg',
+                'image_path' => 'images/menus/matcha-cream-donut.jpg',
                 'is_available' => true,
             ],
             [
@@ -196,7 +196,7 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Pastry',
                 'description' => 'Donat cincin empuk dengan glasir stroberi manis-asam segar dan taburan remah biskuit.',
                 'price' => 16000,
-                'image_path' => 'images/menus/strawberry-ring-donut.svg',
+                'image_path' => 'images/menus/strawberry-ring-donut.jpg',
                 'is_available' => true,
             ],
             [
@@ -205,7 +205,7 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Pastry',
                 'description' => 'Roti pastry berlapis mentega yang dipanggang setiap pagi hingga renyah di luar dan lembut di dalam.',
                 'price' => 22000,
-                'image_path' => 'images/menus/butter-croissant.svg',
+                'image_path' => 'images/menus/butter-croissant.jpg',
                 'is_available' => true,
             ],
             [
@@ -214,7 +214,7 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Pastry',
                 'description' => 'Roti pastry lipat berlapis mentega renyah dengan isian batang cokelat hitam yang meleleh saat hangat.',
                 'price' => 24000,
-                'image_path' => 'images/menus/pain-au-chocolat.svg',
+                'image_path' => 'images/menus/pain-au-chocolat.jpg',
                 'is_available' => true,
             ],
             [
@@ -223,7 +223,7 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Pastry',
                 'description' => 'Roti gulung hangat beraroma kayu manis dan gula palem dengan olesan krim keju lembut di atasnya.',
                 'price' => 23000,
-                'image_path' => 'images/menus/cinnamon-roll.svg',
+                'image_path' => 'images/menus/cinnamon-roll.jpg',
                 'is_available' => true,
             ],
             [
@@ -232,7 +232,7 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Pastry',
                 'description' => 'Roti panggang lembut dengan olesan mentega bawang putih harum, peterseli, dan isian krim keju gurih.',
                 'price' => 24000,
-                'image_path' => 'images/menus/garlic-cheese-bread.svg',
+                'image_path' => 'images/menus/garlic-cheese-bread.jpg',
                 'is_available' => true,
             ],
         ];

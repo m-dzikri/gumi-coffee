@@ -48,6 +48,7 @@ class DatabaseSeederTest extends TestCase
 
         foreach ($menus as $menu) {
             $this->assertNotNull($menu->image_path);
+            $this->assertStringEndsWith('.jpg', $menu->image_path);
             $this->assertFileExists(public_path($menu->image_path));
             $this->assertStringNotContainsStringIgnoringCase('Braga', $menu->name.' '.$menu->description);
             $this->assertStringNotContainsStringIgnoringCase('Bandung', $menu->name.' '.$menu->description);

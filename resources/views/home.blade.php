@@ -131,14 +131,14 @@
                                     RACIKAN UTAMA GUMI
                                 </span>
                             @endif
-                            <div class="w-full aspect-[4/3] bg-[#fffaee] flex items-center justify-center p-4 overflow-hidden">
+                            <div class="w-full aspect-[4/3] bg-[#fffaee] border-2 border-[#202729]/15 flex items-center justify-center overflow-hidden">
                                 @if($menu->image_path)
                                     <img src="{{ asset($menu->image_path) }}"
                                          alt="{{ $menu->name }}"
-                                         width="400"
-                                         height="320"
+                                         width="800"
+                                         height="600"
                                          loading="lazy"
-                                         class="w-full h-56 object-contain transition-transform duration-200 group-hover:scale-105" />
+                                         class="w-full h-full object-cover transition-transform duration-200 group-hover:scale-105" />
                                 @else
                                     <div class="w-48 h-48 rounded-full bg-[#e9bfd2] flex items-center justify-center text-xs font-black uppercase tracking-wider text-[#202729]">
                                         GUMI MENU
